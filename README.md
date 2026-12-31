@@ -1,6 +1,6 @@
 # Microsoft 365 Copilot Bridge (v1.1.0 — Native GitHub Copilot Chat Provider)
 
-A lightweight, zero-UI Visual Studio Code extension that discovers and exposes the **exact Microsoft 365 Copilot models enabled on your M365 license** natively inside **GitHub Copilot Chat** — designed specifically for machines where the **Microsoft 365 Copilot** app uses a **different Microsoft 365 username and password** than the Windows OS login, while coexisting side-by-side with **Harvard AI Sandbox Copilot**.
+A lightweight, zero-UI Visual Studio Code extension that discovers and exposes the **exact Microsoft 365 Copilot models enabled on your M365 license** natively inside **GitHub Copilot Chat** — designed specifically for machines where the **Microsoft 365 Copilot** app uses a **different Microsoft 365 username and password** than the Windows OS login, while coexisting side-by-side with
 
 ---
 
