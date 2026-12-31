@@ -1,0 +1,162 @@
+{
+  "name": "m365-copilot-bridge",
+  "displayName": "Microsoft 365 Copilot Bridge",
+  "description": "Unlocks your licensed Microsoft 365 Copilot models natively inside GitHub Copilot Chat using an isolated Microsoft 365 account web sign-on with live model-picker discovery and silent token refresh",
+  "version": "1.1.4",
+  "publisher": "m365-enterprise-gateway",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "agentsWindow": {
+      "supported": true
+    }
+  },
+  "categories": [
+    "Chat",
+    "Machine Learning",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguageModelChatProvider:m365-copilot",
+    "onAuthenticationRequest:m365-copilot-bridge"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "m365-copilot",
+        "displayName": "Microsoft 365 Copilot",
+        "managementCommand": "m365CopilotBridge.manage"
+      }
+    ],
+    "authentication": [
+      {
+        "id": "m365-copilot-bridge",
+        "label": "Microsoft 365 Copilot"
+      }
+    ],
+    "commands": [
+      {
+        "command": "m365CopilotBridge.login",
+        "title": "Sign In with Microsoft 365 Account (Isolated Sign-On)",
+        "category": "Microsoft 365 Copilot Bridge",
+        "icon": "$(account)"
+      },
+      {
+        "command": "m365CopilotBridge.setUserEmail",
+        "title": "Configure / Switch Microsoft 365 Username (Email / UPN)",
+        "category": "Microsoft 365 Copilot Bridge",
+        "icon": "$(mail)"
+      },
+      {
+        "command": "m365CopilotBridge.manage",
+        "title": "Manage Microsoft 365 Copilot Account & Models",
+        "category": "Microsoft 365 Copilot Bridge",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "m365CopilotBridge.selectModel",
+        "title": "Select Default Microsoft 365 Copilot Model",
+        "category": "Microsoft 365 Copilot Bridge",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "m365CopilotBridge.refreshModels",
+        "title": "Sync Live Models from Microsoft 365 Copilot",
+        "category": "Microsoft 365 Copilot Bridge",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "m365CopilotBridge.enterCallbackOrToken",
+        "title": "Paste Callback URL, Refresh Token, or WebSocket Credential",
+        "category": "Microsoft 365 Copilot Bridge",
+        "icon": "$(key)"
+      },
+      {
+        "command": "m365CopilotBridge.logout",
+        "title": "Sign Out & Clear Stored Microsoft 365 Session",
+        "category": "Microsoft 365 Copilot Bridge",
+        "icon": "$(sign-out)"
+      }
+    ],
+    "configuration": {
+      "title": "Microsoft 365 Copilot Bridge",
+      "properties": {
+        "m365CopilotBridge.userEmail": {
+          "type": "string",
+          "scope": "application",
+          "default": "",
+          "description": "Microsoft 365 username/email (UPN) pre-filled during isolated Microsoft sign-on (supports using a different M365 account than your Windows OS login)"
+        },
+        "m365CopilotBridge.accountTier": {
+          "type": "string",
+          "scope": "application",
+          "enum": [
+            "enterprise",
+            "edu",
+            "individual"
+          ],
+          "default": "enterprise",
+          "description": "Microsoft 365 Copilot tier: 'enterprise' for Work accounts (m365.cloud.microsoft), 'edu' for Education accounts, 'individual' for Consumer"
+        },
+        "m365CopilotBridge.transport": {
+          "type": "string",
+          "scope": "application",
+          "enum": [
+            "auto",
+            "chathub",
+            "streamhub"
+          ],
+          "default": "auto",
+          "description": "SignalR WebSocket transport: 'auto' uses ChatHub (substrate.office.com) with automatic StreamHub fallback and model-specific routing; 'chathub' forces ChatHub; 'streamhub' forces StreamHub (substrate.svc.cloud.microsoft)"
+        },
+        "m365CopilotBridge.temporaryChat": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Send disableMemory=1 so coding and agent turns retain multi-turn session context without cluttering your Microsoft 365 Copilot app history sidebar"
+        },
+        "m365CopilotBridge.workIqGrounded": {
+          "type": "boolean",
+          "scope": "application",
+          "default": false,
+          "description": "Enable Microsoft 365 Work IQ enterprise search grounding (SharePoint/OneDrive/Teams/Mail) during StreamHub turns"
+        },
+        "m365CopilotBridge.bridgePort": {
+          "type": "number",
+          "scope": "application",
+          "default": 11437,
+          "description": "Local loopback port for the GitHub Copilot Chat Agent Host OpenAI /v1 bridge (defaults to 11437 so it coexists cleanly with Harvard AI Sandbox on 11436)"
+        },
+        "m365CopilotBridge.network.allowCorporateProxyCerts": {
+          "type": "boolean",
+          "scope": "application",
+          "default": false,
+          "description": "Trust corporate SSL-inspection root CAs from the OS certificate store and NODE_EXTRA_CA_CERTS for approved Microsoft 365 endpoints. Certificate verification always stays on."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.config.js",
+    "compile:prod": "node esbuild.config.js --production",
+    "watch": "node esbuild.config.js --watch",
+    "install:local": "node scripts/install-local.js",
+    "package": "node scripts/package-vsix.js",
+    "lint": "node scripts/run-tsc.js && node scripts/lint-check.js",
+    "test": "node --test test/unit.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.104.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  }
+}
